@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Florzinha Presentes — Gestão</title>
+<meta name="theme-color" content="#a8205a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Florzinha Gestão">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23a8205a'/%3E%3Ctext x='64' y='78' font-size='56' font-family='Georgia,serif' font-weight='bold' text-anchor='middle' fill='white'%3EFP%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23a8205a'/%3E%3Ctext x='64' y='78' font-size='56' font-family='Georgia,serif' font-weight='bold' text-anchor='middle' fill='white'%3EFP%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Florzinha Presentes — Gestão","short_name":"Florzinha Gestão","start_url":".","display":"standalone","background_color":"%23faf8f9","theme_color":"%23a8205a","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 128 128%27%3E%3Crect width=%27128%27 height=%27128%27 rx=%2728%27 fill=%27%23a8205a%27/%3E%3Ctext x=%2764%27 y=%2778%27 font-size=%2756%27 font-family=%27Georgia,serif%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27white%27%3EFP%3C/text%3E%3C/svg%3E","sizes":"128x128","type":"image/svg+xml"}]}'>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<style>
+  /* ============ Design tokens ============ */
+  :root {
+    color-scheme: light;
+    --bg:            #faf8f9;
+    --surface:       #ffffff;
+    --surface-2:     #f3eef1;
+    --ink:           #221a26;
+    --ink-2:         #6e6476;
+    --border:        rgba(34,26,38,0.11);
+    --border-strong: rgba(34,26,38,0.18);
+
+    --accent:        #a8205a;
+    --accent-ink:    #7a1942;
+    --accent-soft:   #f8dde9;
+    --accent-soft-ink: #7a1942;
+
+    --cat-1: #257de0; /* Bolsas - blue */
+    --cat-2: #f47230; /* Roupas - orange */
+    --cat-3: #00b894; /* Perfumes - aqua */
+    --cat-4: #f2a600; /* Beleza - yellow */
+    --cat-5: #ee7fac; /* Outros - magenta */
+
+    --good:     #0aac23;
+    --warning:  #fbb315;
+    --serious:  #f18a59;
+    --critical: #dc3c3d;
+
+    --grid: #e7e2e5;
+    --axis: #c6bfc9;
+    --shadow: 0 1px 2px rgba(34,26,38,0.06), 0 8px 24px -12px rgba(34,26,38,0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg:            #0c0a0d;
+      --surface:       #19161a;
+      --surface-2:     #221d23;
+      --ink:           #f1ebf2;
+      --ink-2:         #ab9fb0;
+      --border:        rgba(255,255,255,0.10);
+      --border-strong: rgba(255,255,255,0.16);
+
+      --accent:        #e78ab0;
+      --accent-ink:    #fbd3e4;
+      --accent-soft:   #3a2230;
+      --accent-soft-ink: #fbd3e4;
+
+      --cat-1: #338ced;
+      --cat-2: #e76624;
+      --cat-3: #00a888;
+      --cat-4: #d28e05;
+      --cat-5: #e24d8b;
+
+      --grid: #2d282f;
+      --axis: #4a434c;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg:            #0c0a0d;
+    --surface:       #19161a;
+    --surface-2:     #221d23;
+    --ink:           #f1ebf2;
+    --ink-2:         #ab9fb0;
+    --border:        rgba(255,255,255,0.10);
+    --border-strong: rgba(255,255,255,0.16);
+
+    --accent:        #e78ab0;
+    --accent-ink:    #fbd3e4;
+    --accent-soft:   #3a2230;
+    --accent-soft-ink: #fbd3e4;
+
+    --cat-1: #338ced;
+    --cat-2: #e76624;
+    --cat-3: #00a888;
+    --cat-4: #d28e05;
+    --cat-5: #e24d8b;
+
+    --grid: #2d282f;
+    --axis: #4a434c;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Manrope', system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display {
+    font-family: 'Fraunces', Georgia, serif;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+  ::selection { background: var(--accent-soft); color: var(--accent-ink); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+  .input, select.input, textarea.input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .12s ease, box-shadow .12s ease;
+  }
+  .input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent);
+  }
+  label.lbl {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    display: block;
+    margin-bottom: 5px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font-weight: 700; font-size: 13.5px;
+    border-radius: 10px;
+    padding: 8px 14px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform .08s ease, filter .12s ease, background .12s ease;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { filter: brightness(1.07); }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--border-strong); }
+  .btn-ghost:hover { background: var(--surface-2); }
+  .btn-soft { background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .btn-soft:hover { filter: brightness(1.05); }
+  .btn-danger { background: transparent; color: var(--critical); border-color: color-mix(in oklab, var(--critical) 40%, transparent); }
+  .btn-danger:hover { background: color-mix(in oklab, var(--critical) 10%, transparent); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 9px; display: inline-flex;
+    align-items: center; justify-content: center; cursor: pointer; color: var(--ink-2);
+    border: 1px solid var(--border); background: transparent;
+  }
+  .icon-btn:hover { background: var(--surface-2); color: var(--ink); }
+
+  .tab {
+    font-size: 13.5px; font-weight: 700; color: var(--ink-2);
+    padding: 8px 14px; border-radius: 10px; cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 7px; border: none; background: transparent;
+  }
+  .tab:hover { background: var(--surface-2); color: var(--ink); }
+  .tab[aria-current="page"] { background: var(--accent); color: #fff; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge-dot { width: 7px; height: 7px; border-radius: 999px; flex: none; }
+
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.tbl th {
+    text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--ink-2); font-weight: 700; padding: 8px 12px; border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  table.tbl td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.tbl tr:last-child td { border-bottom: none; }
+  table.tbl tbody tr:hover { background: var(--surface-2); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(10,8,11,0.5);
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 28px 16px; overflow-y: auto; z-index: 50;
+  }
+  .modal-card {
+    background: var(--surface); border-radius: 18px; width: 100%; max-width: 600px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+  }
+  .scrollbar-thin::-webkit-scrollbar { height: 8px; width: 8px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(0);
+    background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 700; box-shadow: var(--shadow); z-index: 80;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(-6px); }
+
+  .fade-in { animation: fadeIn .18s ease both; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+  .print-only { display: none; }
+
+  @media (max-width: 760px) {
+    .hide-mobile { display: none !important; }
+  }
+
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    header, footer, .no-print, .toast, .modal-backdrop { display: none !important; }
+    .print-only { display: block !important; }
+    main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+    .card { box-shadow: none !important; border: 1px solid #ddd !important; break-inside: avoid; }
+    table.tbl th { background: #f5f5f5 !important; color: #222 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="app" class="min-h-screen flex flex-col"></div>
+<input type="file" id="importJsonInput" accept="application/json,.json" style="display:none">
+<input type="file" id="importLogoInput" accept="image/*" style="display:none">
+<div id="toast" class="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "florzinha_presentes_db_v1";
+  const THEME_KEY = "florzinha_presentes_theme";
+
+  const CATEGORIES = [
+    { id: "Bolsas", color: "#257de0" },
+    { id: "Roupas", color: "#f47230" },
+    { id: "Perfumes", color: "#00b894" },
+    { id: "Beleza", color: "#f2a600" },
+    { id: "Outros", color: "#ee7fac" }
+  ];
+
+  const PAYMENTS = ["PIX", "Dinheiro", "Cartão", "Fiado"];
+  const PAY_GROUPS = [
+    "Servidor Público",
+    "Servidor Público Temporário",
+    "Autônomo",
+    "Bolsa Família",
+    "Profissional Liberal",
+    "Aposentado / Pensionista",
+    "Outro"
+  ];
+
+  /* ===================== Utilities ===================== */
+  function esc(v) {
+    if (v === null || v === undefined) return "";
+    return String(v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  function fmtMoney(n) { return money.format(Number(n) || 0); }
+  function fmtDateShort(iso) {
+    if (!iso) return "—";
+    const d = new Date(iso + (iso.length === 10 ? "T00:00:00" : ""));
+    if (isNaN(d)) return "—";
+    return d.toLocaleDateString("pt-BR");
+  }
+  function fmtDateTime(iso) {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    if (isNaN(d)) return "—";
+    return d.toLocaleDateString("pt-BR") + " " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  }
+  function todayISO() { return new Date().toISOString().slice(0, 10); }
+  function currentMonthISO() { return new Date().toISOString().slice(0, 7); }
+  function fmtMonthLabel(ym) {
+    if (!ym || ym.length < 7) return ym || "—";
+    const [y, m] = ym.split("-");
+    const names = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+    const idx = parseInt(m, 10) - 1;
+    return (names[idx] || m) + " de " + y;
+  }
+  function round2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function catColor(name) {
+    const c = CATEGORIES.find(x => x.id === name);
+    return c ? c.color : "#ee7fac";
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  /* ===================== State & LocalStorage ===================== */
+  function defaultDB() {
+    return {
+      version: 3,
+      updatedAt: new Date().toISOString(),
+      logoUrl: "",
+      products: [
+        { id: "p1", name: "Bolsa Tote Rosa Pastel", category: "Bolsas", cost: 45, price: 95, stock: 8, minStock: 3 },
+        { id: "p2", name: "Vestido Floral Midi", category: "Roupas", cost: 60, price: 129.9, stock: 5, minStock: 2 },
+        { id: "p3", name: "Body Splash Baunilha 200ml", category: "Perfumes", cost: 28, price: 59.9, stock: 12, minStock: 4 },
+        { id: "p4", name: "Kit Gloss + Blush", category: "Beleza", cost: 22, price: 49.9, stock: 2, minStock: 3 },
+        { id: "p5", name: "Caixa Presente Decorada", category: "Outros", cost: 8, price: 20, stock: 15, minStock: 5 }
+      ],
+      clients: [
+        { id: "c1", name: "Ana Paula Silva", phone: "(97) 99123-4567", payGroup: "Servidor Público", payDay: "05", notes: "Cliente VIP" },
+        { id: "c2", name: "Mariana Souza", phone: "(97) 99234-5678", payGroup: "Bolsa Família", payDay: "18", notes: "" }
+      ],
+      sales: [],
+      fiadoPayments: []
+    };
+  }
+
+  function loadDB() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultDB();
+      const parsed = JSON.parse(raw);
+      return {
+        version: 3,
+        updatedAt: parsed.updatedAt || new Date().toISOString(),
+        logoUrl: parsed.logoUrl || "",
+        products: Array.isArray(parsed.products) ? parsed.products : [],
+        clients: Array.isArray(parsed.clients) ? parsed.clients : [],
+        sales: Array.isArray(parsed.sales) ? parsed.sales : [],
+        fiadoPayments: Array.isArray(parsed.fiadoPayments) ? parsed.fiadoPayments : []
+      };
+    } catch (e) {
+      return defaultDB();
+    }
+  }
+
+  let db = loadDB();
+  let currentTab = "dashboard";
+  let modalHTML = null;
+  let chartInstance = null;
+  let searchProduct = "";
+  let filterCat = "";
+  let searchClient = "";
+  let filterPayGroup = "";
+  let selectedMonth = currentMonthISO();
+
+  function saveDB() {
+    db.updatedAt = new Date().toISOString();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    } catch (e) {
+      toast("Atenção: armazenamento local cheio!");
+    }
+  }
+
+  /* ===================== Theme ===================== */
+  function applyTheme(t) {
+    if (t === "dark" || t === "light") {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+    }
+  }
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  if (savedTheme) applyTheme(savedTheme);
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const isDark = cur === "dark" || (!cur && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    applyTheme(isDark ? "light" : "dark");
+    render();
+  }
+
+  /* ===================== JSON Export / Import ===================== */
+  function exportJSON() {
+    const dataStr = JSON.stringify(db, null, 2);
+    const blob = new Blob([dataStr], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "florzinha_presentes_backup_" + todayISO() + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    toast("Backup JSON exportado com sucesso!");
+  }
+
+  function triggerImportJSON() {
+    const inp = document.getElementById("importJsonInput");
+    inp.value = "";
+    inp.click();
+  }
+
+  document.getElementById("importJsonInput").addEventListener("change", function (e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (!parsed || typeof parsed !== "object") throw new Error("Formato inválido");
+        if (!confirm("Importar este backup? Os dados atuais no navegador serão substituídos.")) return;
+        db = {
+          version: 3,
+          updatedAt: new Date().toISOString(),
+          logoUrl: parsed.logoUrl || db.logoUrl || "",
+          products: Array.isArray(parsed.products) ? parsed.products : [],
+          clients: Array.isArray(parsed.clients) ? parsed.clients : [],
+          sales: Array.isArray(parsed.sales) ? parsed.sales : [],
+          fiadoPayments: Array.isArray(parsed.fiadoPayments) ? parsed.fiadoPayments : []
+        };
+        saveDB();
+        toast("Backup importado com sucesso!");
+        render();
+      } catch (err) {
+        alert("Erro ao ler o arquivo JSON. Verifique se é um backup válido.");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  function triggerImportLogo() {
+    const inp = document.getElementById("importLogoInput");
+    inp.value = "";
+    inp.click();
+  }
+
+  document.getElementById("importLogoInput").addEventListener("change", function (e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (file.size > 1500000) {
+      alert("Escolha uma imagem menor que 1,5 MB para caber no armazenamento local.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      db.logoUrl = ev.target.result;
+      saveDB();
+      toast("Logo atualizada!");
+      render();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  /* ===================== Calculations ===================== */
+  function clientBalance(clientId) {
+    const fiadoTotal = db.sales
+      .filter(s => s.payment === "Fiado" && s.clientId === clientId)
+      .reduce((acc, s) => acc + (Number(s.total) || 0), 0);
+    const paidTotal = db.fiadoPayments
+      .filter(p => p.clientId === clientId)
+      .reduce((acc, p) => acc + (Number(p.amount) || 0), 0);
+    return round2(Math.max(0, fiadoTotal - paidTotal));
+  }
+
+  function totalFiadoOpen() {
+    return round2(db.clients.reduce((acc, c) => acc + clientBalance(c.id), 0));
+  }
+
+  function lowStockProducts() {
+    return db.products.filter(p => (Number(p.stock) || 0) <= (Number(p.minStock) || 0));
+  }
+
+  function getMonthlySummary(ym) {
+    const mSales = db.sales.filter(s => (s.date || "").slice(0, 7) === ym);
+    const mPays = db.fiadoPayments.filter(p => (p.date || "").slice(0, 7) === ym);
+
+    const cashSales = mSales.filter(s => s.payment !== "Fiado");
+    const fiadoSales = mSales.filter(s => s.payment === "Fiado");
+
+    const cashTotal = round2(cashSales.reduce((a, s) => a + (Number(s.total) || 0), 0));
+    const fiadoTotal = round2(fiadoSales.reduce((a, s) => a + (Number(s.total) || 0), 0));
+    const salesTotal = round2(cashTotal + fiadoTotal);
+    const profitTotal = round2(mSales.reduce((a, s) => a + (Number(s.profit) || 0), 0));
+
+    const entriesTotal = round2(mPays.filter(p => p.kind === "Entrada").reduce((a, p) => a + (Number(p.amount) || 0), 0));
+    const averTotal = round2(mPays.filter(p => p.kind !== "Entrada").reduce((a, p) => a + (Number(p.amount) || 0), 0));
+    const receivedTotal = round2(cashTotal + entriesTotal + averTotal);
+
+    const byPayment = {};
+    ["PIX", "Dinheiro", "Cartão"].forEach(pm => {
+      const fromSales = cashSales.filter(s => s.payment === pm).reduce((a, s) => a + (Number(s.total) || 0), 0);
+      const fromPays = mPays.filter(p => p.method === pm).reduce((a, p) => a + (Number(p.amount) || 0), 0);
+      byPayment[pm] = round2(fromSales + fromPays);
+    });
+
+    const byCategory = CATEGORIES.map(c => {
+      const catSales = mSales.filter(s => s.category === c.id);
+      const qty = catSales.reduce((a, s) => a + (Number(s.qty) || 0), 0);
+      const total = round2(catSales.reduce((a, s) => a + (Number(s.total) || 0), 0));
+      const profit = round2(catSales.reduce((a, s) => a + (Number(s.profit) || 0), 0));
+      return { id: c.id, color: c.color, qty, total, profit };
+    });
+
+    return {
+      mSales, mPays, cashSales, fiadoSales,
+      cashTotal, fiadoTotal, salesTotal, profitTotal,
+      entriesTotal, averTotal, receivedTotal,
+      byPayment, byCategory
+    };
+  }
+
+  /* ===================== Modals ===================== */
+  function openModal(html) {
+    modalHTML = html;
+    render();
+  }
+  function closeModal() {
+    modalHTML = null;
+    render();
+  }
+
+  /* ===================== Products ===================== */
+  function openProductModal(id) {
+    const p = id ? db.products.find(x => x.id === id) : null;
+    openModal(`
+      <div class="modal-backdrop" onclick="if(event.target===this) window.FP.closeModal()">
+        <div class="modal-card p-5 fade-in">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-semibold">${p ? "Editar Produto" : "Novo Produto"}</h2>
+            <button class="icon-btn" onclick="window.FP.closeModal()">✕</button>
+          </div>
+          <form onsubmit="window.FP.saveProduct(event, '${p ? p.id : ""}')" class="space-y-3">
+            <div>
+              <label class="lbl">Nome do produto *</label>
+              <input class="input" name="name" required value="${esc(p ? p.name : "")}" placeholder="Ex: Bolsa Tote Rosa">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="lbl">Categoria</label>
+                <select class="input" name="category">
+                  ${CATEGORIES.map(c => `<option value="${c.id}" ${p && p.category === c.id ? "selected" : ""}>${c.id}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="lbl">Estoque mínimo</label>
+                <input class="input" name="minStock" type="number" min="0" value="${p ? p.minStock : 2}">
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="lbl">Custo (R$)</label>
+                <input class="input" name="cost" type="number" step="0.01" min="0" value="${p ? p.cost : ""}" placeholder="0,00">
+              </div>
+              <div>
+                <label class="lbl">Venda (R$) *</label>
+                <input class="input" name="price" type="number" step="0.01" min="0" required value="${p ? p.price : ""}" placeholder="0,00">
+              </div>
+              <div>
+                <label class="lbl">Estoque *</label>
+                <input class="input" name="stock" type="number" min="0" required value="${p ? p.stock : 0}">
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-3">
+              <button type="button" class="btn btn-ghost" onclick="window.FP.closeModal()">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Salvar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `);
+  }
+
+  function saveProduct(e, id) {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const data = {
+      id: id || uid(),
+      name: f.get("name").trim(),
+      category: f.get("category"),
+      cost: round2(f.get("cost")),
+      price: round2(f.get("price")),
+      stock: Math.max(0, parseInt(f.get("stock"), 10) || 0),
+      minStock: Math.max(0, parseInt(f.get("minStock"), 10) || 0)
+    };
+    if (id) {
+      const idx = db.products.findIndex(x => x.id === id);
+      if (idx >= 0) db.products[idx] = data;
+      toast("Produto atualizado!");
+    } else {
+      db.products.unshift(data);
+      toast("Produto cadastrado!");
+    }
+    saveDB();
+    closeModal();
+  }
+
+  function deleteProduct(id) {
+    if (!confirm("Excluir este produto?")) return;
+    db.products = db.products.filter(x => x.id !== id);
+    saveDB();
+    toast("Produto removido.");
+    render();
+  }
+
+  /* ===================== Clients & Extrato / "A Ver" ===================== */
+  function openClientModal(id) {
+    const c = id ? db.clients.find(x => x.id === id) : null;
+    openModal(`
+      <div class="modal-backdrop" onclick="if(event.target===this) window.FP.closeModal()">
+        <div class="modal-card p-5 fade-in">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-semibold">${c ? "Editar Cliente" : "Novo Cliente"}</h2>
+            <button class="icon-btn" onclick="window.FP.closeModal()">✕</button>
+          </div>
+          <form onsubmit="window.FP.saveClient(event, '${c ? c.id : ""}')" class="space-y-3">
+            <div>
+              <label class="lbl">Nome completo *</label>
+              <input class="input" name="name" required value="${esc(c ? c.name : "")}">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="lbl">Telefone / WhatsApp</label>
+                <input class="input" name="phone" value="${esc(c ? c.phone : "")}" placeholder="(97) 99999-9999">
+              </div>
+              <div>
+                <label class="lbl">Dia previsto de pagamento</label>
+                <input class="input" name="payDay" value="${esc(c && c.payDay ? c.payDay : "")}" placeholder="Ex: 05, 10, 20 ou final do mês">
+              </div>
+            </div>
+            <div>
+              <label class="lbl">Grupo / Origem do vencimento</label>
+              <select class="input" name="payGroup">
+                <option value="">— Não informado —</option>
+                ${PAY_GROUPS.map(g => `<option value="${g}" ${c && c.payGroup === g ? "selected" : ""}>${g}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="lbl">Observações</label>
+              <textarea class="input" name="notes" rows="2">${esc(c ? c.notes : "")}</textarea>
+            </div>
+            <div class="flex justify-end gap-2 pt-3">
+              <button type="button" class="btn btn-ghost" onclick="window.FP.closeModal()">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Salvar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `);
+  }
+
+  function saveClient(e, id) {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const data = {
+      id: id || uid(),
+      name: f.get("name").trim(),
+      phone: f.get("phone").trim(),
+      payGroup: f.get("payGroup").trim(),
+      payDay: f.get("payDay").trim(),
+      notes: f.get("notes").trim()
+    };
+    if (id) {
+      const idx = db.clients.findIndex(x => x.id === id);
+      if (idx >= 0) db.clients[idx] = data;
+      toast("Cliente atualizado!");
+    } else {
+      db.clients.unshift(data);
+      toast("Cliente cadastrado!");
+    }
+    saveDB();
+    closeModal();
+  }
+
+  function deleteClient(id) {
+    const bal = clientBalance(id);
+    if (bal > 0) {
+      alert("Este cliente possui saldo devedor de " + fmtMoney(bal) + ". Quite o fiado antes de excluir.");
+      return;
+    }
+    if (!confirm("Excluir este cliente?")) return;
+    db.clients = db.clients.filter(x => x.id !== id);
+    saveDB();
+    toast("Cliente removido.");
+    render();
+  }
+
+  function openFiadoPayModal(clientId) {
+    const c = db.clients.find(x => x.id === clientId);
+    if (!c) return;
+    const bal = clientBalance(clientId);
+    openModal(`
+      <div class="modal-backdrop" onclick="if(event.target===this) window.FP.closeModal()">
+        <div class="modal-card p-5 fade-in">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-semibold">Receber Pagamento / "A Ver"</h2>
+            <button class="icon-btn" onclick="window.FP.closeModal()">✕</button>
+          </div>
+          <p class="text-sm mb-3" style="color:var(--ink-2)">Cliente: <strong>${esc(c.name)}</strong> · Saldo em aberto: <strong style="color:var(--critical)">${fmtMoney(bal)}</strong></p>
+          <form onsubmit="window.FP.saveFiadoPayment(event, '${c.id}')" class="space-y-3">
+            <div>
+              <label class="lbl">Valor recebido (R$) — total ou parcial *</label>
+              <input class="input" name="amount" type="number" step="0.01" min="0.01" max="${bal}" required value="${bal.toFixed(2)}">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="lbl">Forma de pagamento</label>
+                <select class="input" name="method">
+                  <option value="PIX">PIX</option>
+                  <option value="Dinheiro">Dinheiro</option>
+                  <option value="Cartão">Cartão</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl">Tipo / Referência</label>
+                <select class="input" name="kind">
+                  <option value="Pagamento">Pagamento total / Quitação</option>
+                  <option value="A ver">A ver (pagamento parcial)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="lbl">Observação (opcional)</label>
+              <input class="input" name="note" placeholder="Ex: pago referente ao mês de dezembro">
+            </div>
+            <div class="flex justify-end gap-2 pt-3">
+              <button type="button" class="btn btn-ghost" onclick="window.FP.closeModal()">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Confirmar Recebimento</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `);
+  }
+
+  function saveFiadoPayment(e, clientId) {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const amount = round2(f.get("amount"));
+    if (amount <= 0) return;
+    db.fiadoPayments.unshift({
+      id: uid(),
+      clientId,
+      amount,
+      method: f.get("method"),
+      kind: f.get("kind") || "A ver",
+      note: (f.get("note") || "").trim(),
+      date: new Date().toISOString()
+    });
+    saveDB();
+    toast("Pagamento registrado!");
+    closeModal();
+  }
+
+  function openClientStatementModal(clientId) {
+    const c = db.clients.find(x => x.id === clientId);
+    if (!c) return;
+    const bal = clientBalance(clientId);
+
+    const fiadoSales = db.sales
+      .filter(s => s.payment === "Fiado" && s.clientId === clientId)
+      .map(s => ({
+        date: s.date,
+        type: "debit",
+        title: s.qty + "x " + s.productName,
+        sub: s.dueDate ? "Venc.: " + fmtDateShort(s.dueDate) : "Compra no fiado",
+        amount: Number(s.total) || 0
+      }));
+
+    const payments = db.fiadoPayments
+      .filter(p => p.clientId === clientId)
+      .map(p => ({
+        date: p.date,
+        type: "credit",
+        title: (p.kind || "Pagamento") + " (" + (p.method || "PIX") + ")",
+        sub: p.note || "Abatimento na conta",
+        amount: Number(p.amount) || 0
+      }));
+
+    const events = fiadoSales.concat(payments).sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    openModal(`
+      <div class="modal-backdrop" onclick="if(event.target===this) window.FP.closeModal()">
+        <div class="modal-card p-5 fade-in">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div>
+              <h2 class="text-xl font-semibold">Extrato — ${esc(c.name)}</h2>
+              <p class="text-xs mt-1" style="color:var(--ink-2)">
+                ${c.payGroup ? esc(c.payGroup) : "Grupo não informado"}
+                ${c.payDay ? " · Dia previsto: " + esc(c.payDay) : ""}
+                ${c.phone ? " · " + esc(c.phone) : ""}
+              </p>
+            </div>
+            <button class="icon-btn" onclick="window.FP.closeModal()">✕</button>
+          </div>
+
+          <div class="p-3 rounded-xl flex items-center justify-between mb-4" style="background:var(--surface-2)">
+            <div>
+              <div class="text-xs font-semibold uppercase" style="color:var(--ink-2)">Saldo em aberto</div>
+              <div class="text-2xl font-bold tabular" style="color:${bal > 0 ? "var(--critical)" : "var(--good)"}">${fmtMoney(bal)}</div>
+            </div>
+            ${bal > 0 ? `<button class="btn btn-primary" onclick="window.FP.openFiadoPayModal('${c.id}')">+ Receber / A ver</button>` : `<span class="badge" style="background:color-mix(in oklab,var(--good) 15%,transparent);color:var(--good)">Conta quitada</span>`}
+          </div>
+
+          <div class="overflow-y-auto scrollbar-thin" style="max-height:320px">
+            ${events.length === 0
+              ? `<p class="text-sm py-4 text-center" style="color:var(--ink-2)">Nenhuma movimentação no fiado para este cliente.</p>`
+              : `<table class="tbl">
+                  <thead>
+                    <tr>
+                      <th>Data</th>
+                      <th>Movimentação</th>
+                      <th style="text-align:right">Valor</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${events.map(ev => `
+                      <tr>
+                        <td class="whitespace-nowrap text-xs">${fmtDateTime(ev.date)}</td>
+                        <td>
+                          <div class="font-semibold text-xs">${esc(ev.title)}</div>
+                          <div class="text-[11px]" style="color:var(--ink-2)">${esc(ev.sub)}</div>
+                        </td>
+                        <td style="text-align:right" class="tabular font-bold text-xs" style="color:${ev.type === "credit" ? "var(--good)" : "var(--critical)"}">
+                          ${ev.type === "credit" ? "− " : "+ "}${fmtMoney(ev.amount)}
+                        </td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>`
+            }
+          </div>
+
+          <div class="flex justify-end pt-4">
+            <button type="button" class="btn btn-ghost" onclick="window.FP.closeModal()">Fechar</button>
+          </div>
+        </div>
+      </div>
+    `);
+  }
+
+  /* ===================== Sales ===================== */
+  function openSaleModal() {
+    if (db.products.length === 0) {
+      alert("Cadastre pelo menos um produto antes de registrar uma venda.");
+      return;
+    }
+    openModal(`
+      <div class="modal-backdrop" onclick="if(event.target===this) window.FP.closeModal()">
+        <div class="modal-card p-5 fade-in">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-semibold">Nova Venda</h2>
+            <button class="icon-btn" onclick="window.FP.closeModal()">✕</button>
+          </div>
+          <form onsubmit="window.FP.saveSale(event)" class="space-y-3">
+            <div>
+              <label class="lbl">Produto *</label>
+              <select class="input" name="productId" id="saleProdSel" onchange="window.FP.updateSalePreview()">
+                ${db.products.map(p => `<option value="${p.id}" data-price="${p.price}" data-stock="${p.stock}">${esc(p.name)} (${fmtMoney(p.price)} · est: ${p.stock})</option>`).join("")}
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="lbl">Quantidade *</label>
+                <input class="input" name="qty" id="saleQtyInp" type="number" min="1" value="1" required oninput="window.FP.updateSalePreview()">
+              </div>
+              <div>
+                <label class="lbl">Desconto (R$)</label>
+                <input class="input" name="discount" id="saleDiscInp" type="number" step="0.01" min="0" value="0" oninput="window.FP.updateSalePreview()">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="lbl">Pagamento *</label>
+                <select class="input" name="payment" id="salePaySel" onchange="window.FP.toggleSaleFiadoFields()">
+                  ${PAYMENTS.map(pm => `<option value="${pm}">${pm}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="lbl">Cliente <span id="saleClientReq" style="color:var(--critical);display:none">*</span></label>
+                <select class="input" name="clientId" id="saleClientSel">
+                  <option value="">— Consumidor —</option>
+                  ${db.clients.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+
+            <div id="saleFiadoBox" style="display:none;background:var(--surface-2);border:1px solid var(--border)" class="p-3 rounded-xl space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--accent)">Opções de Fiado / Entrada</div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="lbl">Valor de entrada (R$)</label>
+                  <input class="input" name="entryAmount" id="saleEntryInp" type="number" step="0.01" min="0" value="0" oninput="window.FP.updateSalePreview()">
+                </div>
+                <div>
+                  <label class="lbl">Forma da entrada</label>
+                  <select class="input" name="entryMethod">
+                    <option value="PIX">PIX</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Cartão">Cartão</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="lbl">Previsão de pagamento (opcional)</label>
+                <input class="input" name="dueDate" type="date">
+              </div>
+              <div class="flex items-center justify-between text-xs pt-1" style="border-top:1px solid var(--border)">
+                <span style="color:var(--ink-2)">Fica em aberto no fiado:</span>
+                <strong id="saleRestPreview" class="tabular" style="color:var(--critical)">${fmtMoney(db.products[0].price)}</strong>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl flex items-center justify-between" style="background:var(--surface-2)">
+              <span class="text-sm font-semibold" style="color:var(--ink-2)">Total da venda</span>
+              <span id="saleTotalPreview" class="text-xl font-bold tabular">${fmtMoney(db.products[0].price)}</span>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" class="btn btn-ghost" onclick="window.FP.closeModal()">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Registrar Venda</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `);
+  }
+
+  function updateSalePreview() {
+    const sel = document.getElementById("saleProdSel");
+    const qty = Math.max(1, parseInt(document.getElementById("saleQtyInp").value, 10) || 1);
+    const disc = round2(document.getElementById("saleDiscInp").value);
+    const opt = sel.options[sel.selectedIndex];
+    const price = Number(opt ? opt.getAttribute("data-price") : 0);
+    const total = Math.max(0, round2(price * qty - disc));
+    const el = document.getElementById("saleTotalPreview");
+    if (el) el.textContent = fmtMoney(total);
+
+    const entryInp = document.getElementById("saleEntryInp");
+    const restEl = document.getElementById("saleRestPreview");
+    if (entryInp && restEl) {
+      const entry = Math.max(0, round2(entryInp.value));
+      restEl.textContent = fmtMoney(Math.max(0, round2(total - entry)));
+    }
+  }
+
+  function toggleSaleFiadoFields() {
+    const pay = document.getElementById("salePaySel").value;
+    const isFiado = pay === "Fiado";
+    const req = document.getElementById("saleClientReq");
+    const box = document.getElementById("saleFiadoBox");
+    if (req) req.style.display = isFiado ? "inline" : "none";
+    if (box) box.style.display = isFiado ? "block" : "none";
+    updateSalePreview();
+  }
+
+  function saveSale(e) {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const productId = f.get("productId");
+    const prod = db.products.find(p => p.id === productId);
+    if (!prod) return;
+    const qty = Math.max(1, parseInt(f.get("qty"), 10) || 1);
+    const discount = round2(f.get("discount"));
+    const payment = f.get("payment");
+    const clientId = f.get("clientId") || "";
+    const dueDate = f.get("dueDate") || "";
+    const entryAmount = payment === "Fiado" ? Math.max(0, round2(f.get("entryAmount"))) : 0;
+    const entryMethod = f.get("entryMethod") || "PIX";
+
+    if (payment === "Fiado" && !clientId) {
+      alert("Para venda no Fiado, selecione o cliente.");
+      return;
+    }
+    if (qty > prod.stock) {
+      if (!confirm("Estoque atual (" + prod.stock + ") é menor que a quantidade (" + qty + "). Registrar mesmo assim?")) return;
+    }
+
+    const total = Math.max(0, round2(prod.price * qty - discount));
+    const profit = round2(total - prod.cost * qty);
+    const saleId = uid();
+
+    db.sales.unshift({
+      id: saleId,
+      date: new Date().toISOString(),
+      productId: prod.id,
+      productName: prod.name,
+      category: prod.category,
+      qty,
+      unitPrice: prod.price,
+      discount,
+      total,
+      profit,
+      payment,
+      clientId,
+      dueDate: payment === "Fiado" ? dueDate : "",
+      entryAmount: payment === "Fiado" ? Math.min(entryAmount, total) : 0
+    });
+
+    if (payment === "Fiado" && entryAmount > 0) {
+      db.fiadoPayments.unshift({
+        id: uid(),
+        clientId,
+        saleId,
+        amount: Math.min(entryAmount, total),
+        method: entryMethod,
+        kind: "Entrada",
+        note: "Entrada na compra: " + qty + "x " + prod.name,
+        date: new Date().toISOString()
+      });
+    }
+
+    prod.stock = Math.max(0, prod.stock - qty);
+    saveDB();
+    toast(payment === "Fiado" && entryAmount > 0 ? "Venda no fiado + entrada registradas!" : "Venda registrada!");
+    closeModal();
+  }
+
+  function deleteSale(id) {
+    if (!confirm("Excluir esta venda? O estoque será devolvido.")) return;
+    const s = db.sales.find(x => x.id === id);
+    if (s) {
+      const p = db.products.find(x => x.id === s.productId);
+      if (p) p.stock = (Number(p.stock) || 0) + (Number(s.qty) || 0);
+    }
+    db.sales = db.sales.filter(x => x.id !== id);
+    db.fiadoPayments = db.fiadoPayments.filter(p => p.saleId !== id);
+    saveDB();
+    toast("Venda estornada.");
+    render();
+  }
+
+  /* ===================== Views ===================== */
+  function viewDashboard() {
+    const totalRev = round2(db.sales.reduce((a, s) => a + (Number(s.total) || 0), 0));
+    const totalProf = round2(db.sales.reduce((a, s) => a + (Number(s.profit) || 0), 0));
+    const openFiado = totalFiadoOpen();
+    const lowStock = lowStockProducts();
+
+    return `
+      <div class="space-y-5 fade-in">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="card p-4">
+            <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--ink-2)">Faturamento Total</div>
+            <div class="text-2xl font-bold tabular mt-1">${fmtMoney(totalRev)}</div>
+            <div class="text-xs mt-1" style="color:var(--ink-2)">${db.sales.length} venda(s)</div>
+          </div>
+          <div class="card p-4">
+            <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--ink-2)">Lucro Estimado</div>
+            <div class="text-2xl font-bold tabular mt-1" style="color:var(--good)">${fmtMoney(totalProf)}</div>
+            <div class="text-xs mt-1" style="color:var(--ink-2)">Preço venda − custo</div>
+          </div>
+          <div class="card p-4">
+            <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--ink-2)">Fiado em Aberto</div>
+            <div class="text-2xl font-bold tabular mt-1" style="color:${openFiado > 0 ? "var(--serious)" : "var(--ink)"}">${fmtMoney(openFiado)}</div>
+            <div class="text-xs mt-1" style="color:var(--ink-2)">${db.clients.length} cliente(s)</div>
+          </div>
+          <div class="card p-4">
+            <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--ink-2)">Estoque Baixo</div>
+            <div class="text-2xl font-bold tabular mt-1" style="color:${lowStock.length > 0 ? "var(--critical)" : "var(--good)"}">${lowStock.length}</div>
+            <div class="text-xs mt-1" style="color:var(--ink-2)">de ${db.products.length} produto(s)</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="card p-5 lg:col-span-2">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-semibold">Vendas por Categoria</h3>
+              <button class="btn btn-primary" onclick="window.FP.openSaleModal()">+ Nova Venda</button>
+            </div>
+            <div style="height:260px;position:relative">
+              <canvas id="catChart"></canvas>
+            </div>
+          </div>
+          <div class="card p-5">
+            <h3 class="text-lg font-semibold mb-3">Alertas de Estoque</h3>
+            ${lowStock.length === 0
+              ? `<p class="text-sm" style="color:var(--ink-2)">Tudo em ordem! Nenhum produto abaixo do mínimo.</p>`
+              : `<div class="space-y-2">
+                  ${lowStock.map(p => `
+                    <div class="p-3 rounded-xl flex items-center justify-between" style="background:var(--surface-2)">
+                      <div>
+                        <div class="text-sm font-bold">${esc(p.name)}</div>
+                        <div class="text-xs" style="color:var(--ink-2)">${esc(p.category)}</div>
+                      </div>
+                      <span class="badge" style="background:color-mix(in oklab,var(--critical) 15%,transparent);color:var(--critical)">${p.stock} un.</span>
+                    </div>
+                  `).join("")}
+                </div>`
+            }
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <h3 class="text-lg font-semibold mb-3">Últimas Vendas</h3>
+          ${db.sales.length === 0
+            ? `<p class="text-sm" style="color:var(--ink-2)">Nenhuma venda registrada ainda.</p>`
+            : `<div class="overflow-x-auto scrollbar-thin">
+                <table class="tbl">
+                  <thead><tr><th>Data</th><th>Produto</th><th>Qtd</th><th>Pagamento</th><th style="text-align:right">Total</th></tr></thead>
+                  <tbody>
+                    ${db.sales.slice(0, 6).map(s => `
+                      <tr>
+                        <td class="whitespace-nowrap">${fmtDateTime(s.date)}</td>
+                        <td class="font-semibold">${esc(s.productName)}</td>
+                        <td class="tabular">${s.qty}</td>
+                        <td><span class="badge" style="background:var(--surface-2)">${esc(s.payment)}</span></td>
+                        <td style="text-align:right" class="font-bold tabular">${fmtMoney(s.total)}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>`
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  function viewMonthly() {
+    const sum = getMonthlySummary(selectedMonth);
+    const label = fmtMonthLabel(selectedMonth);
+
+    return `
+      <div class="space-y-5 fade-in">
+        <div class="print-only mb-4 pb-3" style="border-bottom:2px solid #a8205a">
+          <h1 style="font-size:22px;margin:0;color:#a8205a">Florzinha Presentes — Balancete Mensal</h1>
+          <p style="margin:4px 0 0;font-size:13px;color:#555">Competência: <strong>${esc(label)}</strong> · Gerado em ${fmtDateTime(new Date().toISOString())}</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+          <div>
+            <h2 class="text-xl font-semibold">Balancete Mensal</h2>
+            <p class="text-xs" style="color:var(--ink-2)">Resumo de vendas, entradas, pagamentos "a ver" e recebimentos do mês selecionado.</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <input type="month" class="input" style="width:auto" value="${esc(selectedMonth)}" onchange="window.FP.setSelectedMonth(this.value)">
+            <button class="btn btn-primary" onclick="window.print()">🖨 Imprimir / Salvar PDF</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="card p-4">
+            <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--ink-2)">Recebido no Mês</div>
+            <div class="text-2xl font-bold tabular mt-1" style="color:var(--good)">${fmtMoney(sum.receivedTotal)}</div>
+            <div class="text-xs mt-1" style="color:var(--ink-2)">À vista + entradas + a ver</div>
+          </div>
+          <div class="card p-4">
+            <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--ink-2)">Total Vendido</div>
+            <div class="text-2xl font-bold tabular mt-1">${fmtMoney(sum.salesTotal)}</div>
+            <div class="text-xs mt-1" style="color:var(--ink-2)">${sum.mSales.length} venda(s) em ${esc(selectedMonth)}</div>
+          </div>
+          <div class="card p-4">
+            <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--ink-2)">Vendido no Fiado</div>
+            <div class="text-2xl font-bold tabular mt-1" style="color:var(--serious)">${fmtMoney(sum.fiadoTotal)}</div>
+            <div class="text-xs mt-1" style="color:var(--ink-2)">${sum.fiadoSales.length} venda(s) a prazo</div>
+          </div>
+          <div class="card p-4">
+            <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--ink-2)">Lucro Estimado (Vendas)</div>
+            <div class="text-2xl font-bold tabular mt-1">${fmtMoney(sum.profitTotal)}</div>
+            <div class="text-xs mt-1" style="color:var(--ink-2)">Preço venda − custo</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="card p-5">
+            <h3 class="text-lg font-semibold mb-3">Entradas de Caixa por Origem</h3>
+            <table class="tbl">
+              <thead><tr><th>Origem</th><th style="text-align:right">Valor</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>Vendas à vista (PIX, Dinheiro, Cartão)</td>
+                  <td style="text-align:right" class="tabular font-semibold">${fmtMoney(sum.cashTotal)}</td>
+                </tr>
+                <tr>
+                  <td>Entradas recebidas em vendas no fiado</td>
+                  <td style="text-align:right" class="tabular font-semibold">${fmtMoney(sum.entriesTotal)}</td>
+                </tr>
+                <tr>
+                  <td>Pagamentos "A ver" / Quitações de fiado</td>
+                  <td style="text-align:right" class="tabular font-semibold">${fmtMoney(sum.averTotal)}</td>
+                </tr>
+                <tr>
+                  <td class="font-bold">Total efetivamente recebido</td>
+                  <td style="text-align:right" class="tabular font-bold" style="color:var(--good)">${fmtMoney(sum.receivedTotal)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card p-5">
+            <h3 class="text-lg font-semibold mb-3">Recebimentos por Forma de Pagamento</h3>
+            <table class="tbl">
+              <thead><tr><th>Forma</th><th style="text-align:right">Total Recebido</th></tr></thead>
+              <tbody>
+                ${["PIX", "Dinheiro", "Cartão"].map(pm => `
+                  <tr>
+                    <td><span class="badge" style="background:var(--surface-2)">${pm}</span></td>
+                    <td style="text-align:right" class="tabular font-semibold">${fmtMoney(sum.byPayment[pm] || 0)}</td>
+                  </tr>
+                `).join("")}
+                <tr>
+                  <td class="font-bold">Total em caixa</td>
+                  <td style="text-align:right" class="tabular font-bold" style="color:var(--good)">${fmtMoney(sum.receivedTotal)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <h3 class="text-lg font-semibold mb-3">Vendas por Categoria — ${esc(label)}</h3>
+          <div class="overflow-x-auto scrollbar-thin">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Categoria</th>
+                  <th style="text-align:center">Itens Vendidos</th>
+                  <th style="text-align:right">Faturamento</th>
+                  <th style="text-align:right">Lucro Estimado</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sum.byCategory.map(c => `
+                  <tr>
+                    <td><span class="badge" style="background:${c.color}1f;color:${c.color}"><span class="badge-dot" style="background:${c.color}"></span>${esc(c.id)}</span></td>
+                    <td style="text-align:center" class="tabular">${c.qty}</td>
+                    <td style="text-align:right" class="tabular font-semibold">${fmtMoney(c.total)}</td>
+                    <td style="text-align:right" class="tabular">${fmtMoney(c.profit)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <h3 class="text-lg font-semibold mb-3">Detalhamento de Vendas do Mês</h3>
+          ${sum.mSales.length === 0
+            ? `<p class="text-sm" style="color:var(--ink-2)">Nenhuma venda registrada em ${esc(label)}.</p>`
+            : `<div class="overflow-x-auto scrollbar-thin">
+                <table class="tbl">
+                  <thead>
+                    <tr>
+                      <th>Data</th>
+                      <th>Produto</th>
+                      <th>Cliente</th>
+                      <th>Pagamento</th>
+                      <th style="text-align:center">Qtd</th>
+                      <th style="text-align:right">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${sum.mSales.map(s => {
+                      const cl = db.clients.find(c => c.id === s.clientId);
+                      return `
+                        <tr>
+                          <td class="whitespace-nowrap text-xs">${fmtDateTime(s.date)}</td>
+                          <td class="font-semibold text-xs">${esc(s.productName)}</td>
+                          <td class="text-xs">${cl ? esc(cl.name) : "—"}</td>
+                          <td><span class="badge" style="background:var(--surface-2)">${esc(s.payment)}</span></td>
+                          <td style="text-align:center" class="tabular text-xs">${s.qty}</td>
+                          <td style="text-align:right" class="tabular font-bold text-xs">${fmtMoney(s.total)}</td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>`
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  function viewProducts() {
+    const q = searchProduct.toLowerCase();
+    const list = db.products.filter(p => {
+      if (filterCat && p.category !== filterCat) return false;
+      if (q && !p.name.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    return `
+      <div class="space-y-4 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 flex-1">
+            <input class="input" style="max-width:260px" placeholder="Buscar produto..." value="${esc(searchProduct)}" oninput="window.FP.setSearchProduct(this.value)">
+            <select class="input" style="max-width:170px" onchange="window.FP.setFilterCat(this.value)">
+              <option value="">Todas categorias</option>
+              ${CATEGORIES.map(c => `<option value="${c.id}" ${filterCat === c.id ? "selected" : ""}>${c.id}</option>`).join("")}
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="window.FP.openProductModal()">+ Novo Produto</button>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto scrollbar-thin">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Produto</th>
+                  <th>Categoria</th>
+                  <th style="text-align:right">Custo</th>
+                  <th style="text-align:right">Venda</th>
+                  <th style="text-align:center">Estoque</th>
+                  <th style="text-align:right">Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.length === 0
+                  ? `<tr><td colspan="6" class="text-center py-6" style="color:var(--ink-2)">Nenhum produto encontrado.</td></tr>`
+                  : list.map(p => {
+                    const low = p.stock <= p.minStock;
+                    const col = catColor(p.category);
+                    return `
+                      <tr>
+                        <td class="font-semibold">${esc(p.name)}</td>
+                        <td><span class="badge" style="background:${col}1f;color:${col}"><span class="badge-dot" style="background:${col}"></span>${esc(p.category)}</span></td>
+                        <td style="text-align:right" class="tabular">${fmtMoney(p.cost)}</td>
+                        <td style="text-align:right" class="tabular font-bold">${fmtMoney(p.price)}</td>
+                        <td style="text-align:center">
+                          <span class="badge tabular" style="background:${low ? "color-mix(in oklab,var(--critical) 15%,transparent)" : "var(--surface-2)"};color:${low ? "var(--critical)" : "var(--ink)"}">${p.stock} un.</span>
+                        </td>
+                        <td style="text-align:right" class="whitespace-nowrap">
+                          <button class="icon-btn" title="Editar" onclick="window.FP.openProductModal('${p.id}')">✎</button>
+                          <button class="icon-btn" title="Excluir" style="color:var(--critical)" onclick="window.FP.deleteProduct('${p.id}')">🗑</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join("")
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function viewSales() {
+    return `
+      <div class="space-y-4 fade-in">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-semibold">Histórico de Vendas</h2>
+            <p class="text-xs" style="color:var(--ink-2)">Vendas no fiado aceitam entrada imediata e previsão de pagamento.</p>
+          </div>
+          <button class="btn btn-primary" onclick="window.FP.openSaleModal()">+ Nova Venda</button>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto scrollbar-thin">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Produto</th>
+                  <th>Cliente</th>
+                  <th>Pagamento</th>
+                  <th style="text-align:center">Qtd</th>
+                  <th style="text-align:right">Total</th>
+                  <th style="text-align:right">Ação</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${db.sales.length === 0
+                  ? `<tr><td colspan="7" class="text-center py-6" style="color:var(--ink-2)">Nenhuma venda registrada ainda.</td></tr>`
+                  : db.sales.map(s => {
+                    const cl = db.clients.find(c => c.id === s.clientId);
+                    const subInfo = s.payment === "Fiado"
+                      ? [
+                          s.entryAmount > 0 ? "Entrada: " + fmtMoney(s.entryAmount) : "",
+                          s.dueDate ? "Venc.: " + fmtDateShort(s.dueDate) : ""
+                        ].filter(Boolean).join(" · ")
+                      : "";
+                    return `
+                      <tr>
+                        <td class="whitespace-nowrap">${fmtDateTime(s.date)}</td>
+                        <td>
+                          <div class="font-semibold">${esc(s.productName)}</div>
+                          ${subInfo ? `<div class="text-[11px]" style="color:var(--ink-2)">${esc(subInfo)}</div>` : ""}
+                        </td>
+                        <td>${cl ? esc(cl.name) : "—"}</td>
+                        <td><span class="badge" style="background:var(--surface-2)">${esc(s.payment)}</span></td>
+                        <td style="text-align:center" class="tabular">${s.qty}</td>
+                        <td style="text-align:right" class="tabular font-bold">${fmtMoney(s.total)}</td>
+                        <td style="text-align:right">
+                          <button class="icon-btn" title="Estornar / Excluir" style="color:var(--critical)" onclick="window.FP.deleteSale('${s.id}')">🗑</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join("")
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function viewClients() {
+    const q = searchClient.toLowerCase();
+    const list = db.clients.filter(c => {
+      if (filterPayGroup && (c.payGroup || "") !== filterPayGroup) return false;
+      if (q && !c.name.toLowerCase().includes(q) && !(c.phone || "").toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    return `
+      <div class="space-y-4 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 flex-1">
+            <input class="input" style="max-width:250px" placeholder="Buscar cliente..." value="${esc(searchClient)}" oninput="window.FP.setSearchClient(this.value)">
+            <select class="input" style="max-width:210px" onchange="window.FP.setFilterPayGroup(this.value)">
+              <option value="">Todos os grupos</option>
+              ${PAY_GROUPS.map(g => `<option value="${g}" ${filterPayGroup === g ? "selected" : ""}>${g}</option>`).join("")}
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="window.FP.openClientModal()">+ Novo Cliente</button>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto scrollbar-thin">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Grupo / Dia</th>
+                  <th>Telefone</th>
+                  <th style="text-align:right">Saldo Fiado</th>
+                  <th style="text-align:right">Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.length === 0
+                  ? `<tr><td colspan="5" class="text-center py-6" style="color:var(--ink-2)">Nenhum cliente encontrado.</td></tr>`
+                  : list.map(c => {
+                    const bal = clientBalance(c.id);
+                    return `
+                      <tr>
+                        <td>
+                          <div class="font-semibold">${esc(c.name)}</div>
+                          ${c.notes ? `<div class="text-[11px]" style="color:var(--ink-2)">${esc(c.notes)}</div>` : ""}
+                        </td>
+                        <td class="text-xs">
+                          <div>${esc(c.payGroup || "—")}</div>
+                          ${c.payDay ? `<div style="color:var(--ink-2)">Dia: ${esc(c.payDay)}</div>` : ""}
+                        </td>
+                        <td class="tabular text-xs">${esc(c.phone || "—")}</td>
+                        <td style="text-align:right" class="tabular font-bold" style="color:${bal > 0 ? "var(--critical)" : "var(--good)"}">${fmtMoney(bal)}</td>
+                        <td style="text-align:right" class="whitespace-nowrap space-x-1">
+                          <button class="btn btn-ghost" style="padding:5px 10px;font-size:12px" onclick="window.FP.openClientStatementModal('${c.id}')">Extrato</button>
+                          ${bal > 0 ? `<button class="btn btn-soft" style="padding:5px 10px;font-size:12px" onclick="window.FP.openFiadoPayModal('${c.id}')">Receber</button>` : ""}
+                          <button class="icon-btn" title="Editar" onclick="window.FP.openClientModal('${c.id}')">✎</button>
+                          <button class="icon-btn" title="Excluir" style="color:var(--critical)" onclick="window.FP.deleteClient('${c.id}')">🗑</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join("")
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ===================== Chart ===================== */
+  function renderChart() {
+    const canvas = document.getElementById("catChart");
+    if (!canvas || typeof Chart === "undefined") return;
+    if (chartInstance) {
+      chartInstance.destroy();
+      chartInstance = null;
+    }
+    const labels = CATEGORIES.map(c => c.id);
+    const values = CATEGORIES.map(c => round2(db.sales.filter(s => s.category === c.id).reduce((a, s) => a + (Number(s.total) || 0), 0)));
+    const colors = CATEGORIES.map(c => c.color);
+    const textColor = getComputedStyle(document.documentElement).getPropertyValue("--ink-2").trim() || "#6e6476";
+    const gridColor = getComputedStyle(document.documentElement).getPropertyValue("--grid").trim() || "#e7e2e5";
+
+    chartInstance = new Chart(canvas.getContext("2d"), {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{
+          label: "Vendas (R$)",
+          data: values,
+          backgroundColor: colors,
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: textColor, font: { weight: "600" } } },
+          y: { grid: { color: gridColor }, ticks: { color: textColor, callback: v => "R$ " + v } }
+        }
+      }
+    });
+  }
+
+  /* ===================== Main Render ===================== */
+  function render() {
+    const app = document.getElementById("app");
+    const logoSrc = db.logoUrl || "./logo.png";
+
+    let bodyHTML = "";
+    if (currentTab === "dashboard") bodyHTML = viewDashboard();
+    else if (currentTab === "monthly") bodyHTML = viewMonthly();
+    else if (currentTab === "products") bodyHTML = viewProducts();
+    else if (currentTab === "sales") bodyHTML = viewSales();
+    else if (currentTab === "clients") bodyHTML = viewClients();
+
+    app.innerHTML = `
+      <header class="sticky top-0 z-30 border-b" style="background:var(--surface);border-color:var(--border)">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 cursor-pointer" onclick="window.FP.triggerImportLogo()" title="Clique para alterar a logo">
+            <img src="${esc(logoSrc)}" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" style="width:42px;height:42px;border-radius:12px;object-fit:cover;border:1px solid var(--border)">
+            <div style="display:none;width:42px;height:42px;border-radius:12px;background:var(--accent-soft);color:var(--accent);align-items:center;justify-content:center;font-weight:800;font-family:'Fraunces',serif">FP</div>
+            <div>
+              <div class="display text-lg font-bold leading-tight">Florzinha Presentes</div>
+              <div class="text-xs" style="color:var(--ink-2)">Gestão Local · Salvo no navegador</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <button class="btn btn-soft" onclick="window.FP.exportJSON()" title="Baixar backup em JSON">⬇ Exportar JSON</button>
+            <button class="btn btn-ghost" onclick="window.FP.triggerImportJSON()" title="Restaurar backup JSON">⬆ Importar</button>
+            <button class="icon-btn" onclick="window.FP.toggleTheme()" title="Alternar tema claro/escuro">◐</button>
+          </div>
+        </div>
+
+        <nav class="max-w-6xl mx-auto px-4 pb-2 flex items-center gap-1 overflow-x-auto scrollbar-thin">
+          <button class="tab" aria-current="${currentTab === "dashboard" ? "page" : "false"}" onclick="window.FP.setTab('dashboard')">Visão Geral</button>
+          <button class="tab" aria-current="${currentTab === "monthly" ? "page" : "false"}" onclick="window.FP.setTab('monthly')">Balancete / Mensal</button>
+          <button class="tab" aria-current="${currentTab === "sales" ? "page" : "false"}" onclick="window.FP.setTab('sales')">Vendas</button>
+          <button class="tab" aria-current="${currentTab === "products" ? "page" : "false"}" onclick="window.FP.setTab('products')">Produtos & Estoque</button>
+          <button class="tab" aria-current="${currentTab === "clients" ? "page" : "false"}" onclick="window.FP.setTab('clients')">Clientes / Fiado</button>
+        </nav>
+      </header>
+
+      <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
+        ${bodyHTML}
+      </main>
+
+      <footer class="max-w-6xl w-full mx-auto px-4 py-4 text-xs flex flex-wrap items-center justify-between gap-2" style="color:var(--ink-2);border-top:1px solid var(--border)">
+        <span>Florzinha Presentes — Dados salvos localmente no navegador</span>
+        <span>Última atualização: ${fmtDateTime(db.updatedAt)}</span>
+      </footer>
+
+      ${modalHTML || ""}
+    `;
+
+    if (currentTab === "dashboard") {
+      setTimeout(renderChart, 0);
+    }
+  }
+
+  /* ===================== Public API ===================== */
+  window.FP = {
+    setTab(t) { currentTab = t; render(); },
+    setSelectedMonth(m) { selectedMonth = m || currentMonthISO(); render(); },
+    toggleTheme,
+    exportJSON,
+    triggerImportJSON,
+    triggerImportLogo,
+    closeModal,
+    openProductModal,
+    saveProduct,
+    deleteProduct,
+    openClientModal,
+    saveClient,
+    deleteClient,
+    openFiadoPayModal,
+    saveFiadoPayment,
+    openClientStatementModal,
+    openSaleModal,
+    updateSalePreview,
+    toggleSaleFiadoFields,
+    saveSale,
+    deleteSale,
+    setSearchProduct(v) { searchProduct = v; render(); },
+    setFilterCat(v) { filterCat = v; render(); },
+    setSearchClient(v) { searchClient = v; render(); },
+    setFilterPayGroup(v) { filterPayGroup = v; render(); }
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
