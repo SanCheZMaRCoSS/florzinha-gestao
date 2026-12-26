@@ -872,6 +872,7 @@
           <form onsubmit="window.FP.saveSale(event)" class="space-y-3">
             <div>
               <label class="lbl">Produto *</label>
+              <input type="text" class="input mb-2" id="saleProdSearch" placeholder="Digite o nome do produto para filtrar..." autocomplete="off" oninput="window.FP.filterSaleProducts(this.value)">
               <select class="input" name="productId" id="saleProdSel" onchange="window.FP.updateSalePreview()">
                 ${db.products.slice().sort((a, b) => (a.name || "").localeCompare(b.name || "", "pt-BR", { sensitivity: "base" })).map(p => `<option value="${p.id}" data-price="${p.price}" data-stock="${p.stock}">${esc(p.name)} (${fmtMoney(p.price)} · est: ${p.stock})</option>`).join("")}
               </select>
@@ -940,6 +941,21 @@
         </div>
       </div>
     `);
+    setTimeout(() => { updateSalePreview(); }, 0);
+  }
+
+  function filterSaleProducts(query) {
+    const sel = document.getElementById("saleProdSel");
+    if (!sel) return;
+    const q = (query || "").toLowerCase().trim();
+    const sorted = db.products.slice().sort((a, b) => (a.name || "").localeCompare(b.name || "", "pt-BR", { sensitivity: "base" }));
+    const filtered = q ? sorted.filter(p => (p.name || "").toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q)) : sorted;
+    if (filtered.length === 0) {
+      sel.innerHTML = `<option value="" data-price="0" data-stock="0">Nenhum produto encontrado</option>`;
+    } else {
+      sel.innerHTML = filtered.map(p => `<option value="${p.id}" data-price="${p.price}" data-stock="${p.stock}">${esc(p.name)} (${fmtMoney(p.price)} · est: ${p.stock})</option>`).join("");
+    }
+    updateSalePreview();
   }
 
   function updateSalePreview() {
@@ -1608,6 +1624,7 @@
     saveFiadoPayment,
     openClientStatementModal,
     openSaleModal,
+    filterSaleProducts,
     updateSalePreview,
     toggleSaleFiadoFields,
     saveSale,
