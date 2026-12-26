@@ -368,6 +368,7 @@
   let searchProduct = "";
   let filterCat = "";
   let searchClient = "";
+  let searchSale = "";
   let filterPayGroup = "";
   let selectedMonth = currentMonthISO();
 
@@ -872,7 +873,7 @@
             <div>
               <label class="lbl">Produto *</label>
               <select class="input" name="productId" id="saleProdSel" onchange="window.FP.updateSalePreview()">
-                ${db.products.map(p => `<option value="${p.id}" data-price="${p.price}" data-stock="${p.stock}">${esc(p.name)} (${fmtMoney(p.price)} · est: ${p.stock})</option>`).join("")}
+                ${db.products.slice().sort((a, b) => (a.name || "").localeCompare(b.name || "", "pt-BR", { sensitivity: "base" })).map(p => `<option value="${p.id}" data-price="${p.price}" data-stock="${p.stock}">${esc(p.name)} (${fmtMoney(p.price)} · est: ${p.stock})</option>`).join("")}
               </select>
             </div>
             <div class="grid grid-cols-2 gap-3">
@@ -896,7 +897,7 @@
                 <label class="lbl">Cliente <span id="saleClientReq" style="color:var(--critical);display:none">*</span></label>
                 <select class="input" name="clientId" id="saleClientSel">
                   <option value="">— Consumidor —</option>
-                  ${db.clients.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}
+                  ${db.clients.slice().sort((a, b) => (a.name || "").localeCompare(b.name || "", "pt-BR", { sensitivity: "base" })).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}
                 </select>
               </div>
             </div>
@@ -1294,7 +1295,7 @@
       if (filterCat && p.category !== filterCat) return false;
       if (q && !p.name.toLowerCase().includes(q)) return false;
       return true;
-    });
+    }).sort((a, b) => (a.name || "").localeCompare(b.name || "", "pt-BR", { sensitivity: "base" }));
 
     return `
       <div class="space-y-4 fade-in">
@@ -1354,14 +1355,25 @@
   }
 
   function viewSales() {
+    const q = searchSale.toLowerCase();
+    const list = db.sales.filter(s => {
+      if (!q) return true;
+      const cl = db.clients.find(c => c.id === s.clientId);
+      const clName = cl ? cl.name.toLowerCase() : "";
+      return (s.productName || "").toLowerCase().includes(q) || clName.includes(q);
+    });
+
     return `
       <div class="space-y-4 fade-in">
-        <div class="flex items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-xl font-semibold">Histórico de Vendas</h2>
             <p class="text-xs" style="color:var(--ink-2)">Vendas no fiado aceitam entrada imediata e previsão de pagamento.</p>
           </div>
-          <button class="btn btn-primary" onclick="window.FP.openSaleModal()">+ Nova Venda</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="searchSaleInput" class="input" style="max-width:260px" placeholder="Buscar produto ou cliente..." value="${esc(searchSale)}" oninput="window.FP.setSearchSale(this.value)">
+            <button class="btn btn-primary" onclick="window.FP.openSaleModal()">+ Nova Venda</button>
+          </div>
         </div>
 
         <div class="card overflow-hidden">
@@ -1379,9 +1391,9 @@
                 </tr>
               </thead>
               <tbody>
-                ${db.sales.length === 0
-                  ? `<tr><td colspan="7" class="text-center py-6" style="color:var(--ink-2)">Nenhuma venda registrada ainda.</td></tr>`
-                  : db.sales.map(s => {
+                ${list.length === 0
+                  ? `<tr><td colspan="7" class="text-center py-6" style="color:var(--ink-2)">${db.sales.length === 0 ? "Nenhuma venda registrada ainda." : "Nenhuma venda encontrada para esta busca."}</td></tr>`
+                  : list.map(s => {
                     const cl = db.clients.find(c => c.id === s.clientId);
                     const subInfo = s.payment === "Fiado"
                       ? [
@@ -1421,7 +1433,7 @@
       if (filterPayGroup && (c.payGroup || "") !== filterPayGroup) return false;
       if (q && !c.name.toLowerCase().includes(q) && !(c.phone || "").toLowerCase().includes(q)) return false;
       return true;
-    });
+    }).sort((a, b) => (a.name || "").localeCompare(b.name || "", "pt-BR", { sensitivity: "base" }));
 
     return `
       <div class="space-y-4 fade-in">
@@ -1617,7 +1629,15 @@
       const el2 = document.getElementById("searchClientInput");
       if (el2) { el2.focus(); try { el2.setSelectionRange(pos, pos); } catch (e) {} }
     },
-    setFilterPayGroup(v) { filterPayGroup = v; render(); }
+    setFilterPayGroup(v) { filterPayGroup = v; render(); },
+    setSearchSale(v) {
+      const el = document.getElementById("searchSaleInput");
+      const pos = el ? el.selectionStart : v.length;
+      searchSale = v;
+      render();
+      const el2 = document.getElementById("searchSaleInput");
+      if (el2) { el2.focus(); try { el2.setSelectionRange(pos, pos); } catch (e) {} }
+    }
   };
 
   render();
