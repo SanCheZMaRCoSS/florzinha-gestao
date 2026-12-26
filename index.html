@@ -1300,7 +1300,7 @@
       <div class="space-y-4 fade-in">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2 flex-1">
-            <input class="input" style="max-width:260px" placeholder="Buscar produto..." value="${esc(searchProduct)}" oninput="window.FP.setSearchProduct(this.value)">
+            <input id="searchProductInput" class="input" style="max-width:260px" placeholder="Buscar produto..." value="${esc(searchProduct)}" oninput="window.FP.setSearchProduct(this.value)">
             <select class="input" style="max-width:170px" onchange="window.FP.setFilterCat(this.value)">
               <option value="">Todas categorias</option>
               ${CATEGORIES.map(c => `<option value="${c.id}" ${filterCat === c.id ? "selected" : ""}>${c.id}</option>`).join("")}
@@ -1427,7 +1427,7 @@
       <div class="space-y-4 fade-in">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2 flex-1">
-            <input class="input" style="max-width:250px" placeholder="Buscar cliente..." value="${esc(searchClient)}" oninput="window.FP.setSearchClient(this.value)">
+            <input id="searchClientInput" class="input" style="max-width:250px" placeholder="Buscar cliente..." value="${esc(searchClient)}" oninput="window.FP.setSearchClient(this.value)">
             <select class="input" style="max-width:210px" onchange="window.FP.setFilterPayGroup(this.value)">
               <option value="">Todos os grupos</option>
               ${PAY_GROUPS.map(g => `<option value="${g}" ${filterPayGroup === g ? "selected" : ""}>${g}</option>`).join("")}
@@ -1600,9 +1600,23 @@
     toggleSaleFiadoFields,
     saveSale,
     deleteSale,
-    setSearchProduct(v) { searchProduct = v; render(); },
+    setSearchProduct(v) {
+      const el = document.getElementById("searchProductInput");
+      const pos = el ? el.selectionStart : v.length;
+      searchProduct = v;
+      render();
+      const el2 = document.getElementById("searchProductInput");
+      if (el2) { el2.focus(); try { el2.setSelectionRange(pos, pos); } catch (e) {} }
+    },
     setFilterCat(v) { filterCat = v; render(); },
-    setSearchClient(v) { searchClient = v; render(); },
+    setSearchClient(v) {
+      const el = document.getElementById("searchClientInput");
+      const pos = el ? el.selectionStart : v.length;
+      searchClient = v;
+      render();
+      const el2 = document.getElementById("searchClientInput");
+      if (el2) { el2.focus(); try { el2.setSelectionRange(pos, pos); } catch (e) {} }
+    },
     setFilterPayGroup(v) { filterPayGroup = v; render(); }
   };
 
